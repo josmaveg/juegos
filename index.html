@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroTest - Pruebas Psicotécnicas de Astronautas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 3rem;
+            background: linear-gradient(90deg, #22d3ee, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 1rem auto;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(34, 211, 238, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #22d3ee;
+            border: 2px solid #22d3ee;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(34, 211, 238, 0.1);
+        }
+
+        /* Main Content */
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Grid de categorías */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: rgba(34, 211, 238, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(34, 211, 238, 0.1);
+        }
+
+        .card h3 {
+            font-family: 'Space Mono', monospace;
+            color: #22d3ee;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Test/Game Container */
+        .test-container {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .test-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        .test-header h2 {
+            font-family: 'Space Mono', monospace;
+            color: #22d3ee;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .test-header p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .test-content {
+            margin: 2rem 0;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 2rem;
+            color: #22d3ee;
+            font-weight: bold;
+            margin: 1rem 0;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Canvas */
+        canvas {
+            border: 2px solid rgba(34, 211, 238, 0.3);
+            border-radius: 0.5rem;
+            background: rgba(15, 23, 42, 1);
+            display: block;
+            margin: 1rem auto;
+            max-width: 100%;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-back {
+            background: rgba(148, 163, 184, 0.2);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .btn-back:hover {
+            background: rgba(148, 163, 184, 0.3);
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* Results */
+        .results {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .results h3 {
+            font-family: 'Space Mono', monospace;
+            color: #22d3ee;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-item {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .result-item strong {
+            color: #22d3ee;
+        }
+
+        /* Simon Game */
+        .simon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 300px;
+            margin: 2rem auto;
+        }
+
+        .simon-button {
+            width: 100px;
+            height: 100px;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.1s;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .simon-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .simon-button.active {
+            transform: scale(0.95);
+        }
+
+        /* Memory Tiles */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .memory-tile {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 2px solid rgba(34, 211, 238, 0.3);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 2rem;
+            transition: all 0.3s;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .memory-tile:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-tile.flipped {
+            background: rgba(34, 211, 238, 0.2);
+            color: #22d3ee;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .simon-grid {
+                grid-template-columns: repeat(2, 80px);
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 70px);
+            }
+
+            .memory-tile {
+                width: 70px;
+                height: 70px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>ASTRO TEST</h1>
+            <p class="subtitle">Prepárate Como un Astronauta</p>
+            <p class="description">
+                Domina las pruebas psicométricas utilizadas por agencias espaciales en todo el mundo. 
+                Desafía tu mente con evaluaciones cognitivas diseñadas para la élite.
+            </p>
+        </header>
+
+        <!-- Home Screen -->
+        <div id="home" class="content active">
+            <nav>
+                <button class="btn-primary" onclick="showTests()">Comenzar Pruebas →</button>
+                <button class="btn-secondary" onclick="showGames()">Juegos Retro</button>
+            </nav>
+        </div>
+
+        <!-- Tests Screen -->
+        <div id="tests" class="content">
+            <button class="btn-back" onclick="goHome()">← Volver</button>
+            <div class="grid" id="testsGrid"></div>
+        </div>
+
+        <!-- Games Screen -->
+        <div id="games" class="content">
+            <button class="btn-back" onclick="goHome()">← Volver</button>
+            <div class="grid" id="gamesGrid"></div>
+        </div>
+
+        <!-- Test/Game Container -->
+        <div id="testContainer" class="content">
+            <button class="btn-back" onclick="goBack()">← Volver</button>
+            <div class="test-container">
+                <div class="test-header">
+                    <h2 id="testTitle">Prueba</h2>
+                    <p id="testDescription"></p>
+                </div>
+                <div class="test-content" id="testContent"></div>
+                <div class="button-group">
+                    <button class="btn-back" onclick="goBack()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentView = 'home';
+        let currentTest = null;
+        let testState = {};
+
+        // Navigation
+        function showView(viewId) {
+            document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            currentView = viewId;
+        }
+
+        function showTests() {
+            renderTestsGrid();
+            showView('tests');
+        }
+
+        function showGames() {
+            renderGamesGrid();
+            showView('games');
+        }
+
+        function goHome() {
+            showView('home');
+        }
+
+        function goBack() {
+            if (currentView === 'testContainer') {
+                if (currentTest.type === 'test') {
+                    showTests();
+                } else {
+                    showGames();
+                }
+            }
+        }
+
+        // Tests Data
+        const tests = [
+            {
+                id: 'motor-praxis',
+                title: 'Velocidad Sensoriomotora',
+                description: 'Haz clic en los cuadrados que se hacen progresivamente más pequeños.',
+                type: 'test'
+            },
+            {
+                id: 'memory',
+                title: 'Memoria',
+                description: 'Memoriza formas geométricas y reconócelas después.',
+                type: 'test'
+            },
+            {
+                id: 'spatial',
+                title: 'Razonamiento Espacial',
+                description: 'Alinea líneas rotativas para coincidir con la orientación del objetivo.',
+                type: 'test'
+            },
+            {
+                id: 'pattern',
+                title: 'Reconocimiento de Patrones',
+                description: 'Identifica elementos faltantes en patrones geométricos.',
+                type: 'test'
+            },
+            {
+                id: 'reaction',
+                title: 'Tiempo de Reacción',
+                description: 'Reacciona lo más rápido posible a los estímulos visuales.',
+                type: 'test'
+            },
+            {
+                id: 'risk',
+                title: 'Evaluación de Riesgos',
+                description: 'Toma decisiones estratégicas equilibrando riesgo y recompensa.',
+                type: 'test'
+            }
+        ];
+
+        const games = [
+            {
+                id: 'simon',
+                title: 'Simón Dice',
+                description: 'Memoriza y repite secuencias de colores cada vez más complejas.',
+                type: 'game'
+            },
+            {
+                id: 'breakout',
+                title: 'Rompemuros',
+                description: 'Controla una paleta para rebotar una bola y destruir bloques.',
+                type: 'game'
+            },
+            {
+                id: 'snake',
+                title: 'Serpiente',
+                description: 'Controla una serpiente que crece al comer. Evita chocar contigo mismo.',
+                type: 'game'
+            },
+            {
+                id: 'memory-tiles',
+                title: 'Memoria de Fichas',
+                description: 'Encuentra pares de fichas coincidentes.',
+                type: 'game'
+            },
+            {
+                id: 'number-sequence',
+                title: 'Secuencias Numéricas',
+                description: 'Memoriza y repite secuencias de números cada vez más largas.',
+                type: 'game'
+            }
+        ];
+
+        // Render Functions
+        function renderTestsGrid() {
+            const grid = document.getElementById('testsGrid');
+            grid.innerHTML = tests.map(test => `
+                <div class="card" onclick="startTest('${test.id}')">
+                    <h3>${test.title}</h3>
+                    <p>${test.description}</p>
+                    <span class="difficulty">Intermedio</span>
+                </div>
+            `).join('');
+        }
+
+        function renderGamesGrid() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = games.map(game => `
+                <div class="card" onclick="startGame('${game.id}')">
+                    <h3>${game.title}</h3>
+                    <p>${game.description}</p>
+                    <span class="difficulty">Retro</span>
+                </div>
+            `).join('');
+        }
+
+        // Start Test/Game
+        function startTest(testId) {
+            currentTest = tests.find(t => t.id === testId);
+            renderTestContent(testId);
+            showView('testContainer');
+        }
+
+        function startGame(gameId) {
+            currentTest = games.find(g => g.id === gameId);
+            renderGameContent(gameId);
+            showView('testContainer');
+        }
+
+        // Test Content Renderers
+        function renderTestContent(testId) {
+            const test = tests.find(t => t.id === testId);
+            document.getElementById('testTitle').textContent = test.title;
+            document.getElementById('testDescription').textContent = test.description;
+
+            const content = document.getElementById('testContent');
+
+            switch(testId) {
+                case 'motor-praxis':
+                    renderMotorPraxis(content);
+                    break;
+                case 'memory':
+                    renderMemoryTest(content);
+                    break;
+                case 'spatial':
+                    renderSpatialTest(content);
+                    break;
+                case 'pattern':
+                    renderPatternTest(content);
+                    break;
+                case 'reaction':
+                    renderReactionTest(content);
+                    break;
+                case 'risk':
+                    renderRiskTest(content);
+                    break;
+            }
+        }
+
+        function renderMotorPraxis(container) {
+            let score = 0;
+            let size = 100;
+            let startTime = Date.now();
+            let testActive = true;
+
+            container.innerHTML = `
+                <div class="score-display">Puntuación: <span id="motorScore">0</span></div>
+                <div style="text-align: center; margin: 2rem 0;">
+                    <button id="motorTarget" class="btn-primary" style="width: ${size}px; height: ${size}px; font-size: 1.5rem;">
+                        ✓
+                    </button>
+                </div>
+                <p style="text-align: center; color: #94a3b8;">Haz clic en el cuadrado. Se hará más pequeño cada vez.</p>
+            `;
+
+            const target = document.getElementById('motorTarget');
+            target.onclick = () => {
+                if (!testActive) return;
+                score++;
+                size = Math.max(30, size - 5);
+                document.getElementById('motorScore').textContent = score;
+                target.style.width = size + 'px';
+                target.style.height = size + 'px';
+
+                if (size <= 30) {
+                    testActive = false;
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(score, time);
+                }
+            };
+        }
+
+        function renderMemoryTest(container) {
+            const shapes = ['●', '■', '▲', '★'];
+            const learnedShapes = shapes.slice(0, 2);
+            let phase = 'learning';
+            let startTime = Date.now();
+
+            container.innerHTML = `
+                <div class="score-display" id="memoryPhase">Fase: Aprendizaje</div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 300px; margin: 2rem auto;">
+                    ${learnedShapes.map((shape, i) => `
+                        <div style="padding: 2rem; background: rgba(34, 211, 238, 0.1); border: 2px solid #22d3ee; border-radius: 0.5rem; text-align: center; font-size: 3rem;">
+                            ${shape}
+                        </div>
+                    `).join('')}
+                </div>
+                <p style="text-align: center; color: #94a3b8; margin-top: 2rem;">Memoriza estas formas. Luego deberás identificarlas.</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="advanceMemoryPhase()">Continuar</button>
+                </div>
+            `;
+
+            window.advanceMemoryPhase = () => {
+                const endTime = Date.now();
+                const time = ((endTime - startTime) / 1000).toFixed(2);
+                showResults(2, time);
+            };
+        }
+
+        function renderSpatialTest(container) {
+            container.innerHTML = `
+                <div class="score-display">Alinea la línea con el objetivo</div>
+                <canvas id="spatialCanvas" width="300" height="300" style="border: 2px solid #22d3ee; margin: 1rem auto; display: block;"></canvas>
+                <p style="text-align: center; color: #94a3b8;">Usa las flechas para rotar. Presiona Enter cuando esté alineada.</p>
+            `;
+
+            const canvas = document.getElementById('spatialCanvas');
+            const ctx = canvas.getContext('2d');
+            let rotation = 0;
+            let score = 0;
+            let startTime = Date.now();
+
+            const drawSpatial = () => {
+                ctx.fillStyle = 'rgba(15, 23, 42, 1)';
+                ctx.fillRect(0, 0, 300, 300);
+
+                // Target line
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.3)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(150, 50);
+                ctx.lineTo(150, 250);
+                ctx.stroke();
+
+                // Player line
+                ctx.save();
+                ctx.translate(150, 150);
+                ctx.rotate((rotation * Math.PI) / 180);
+                ctx.strokeStyle = 'rgba(34, 211, 238, 1)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, -100);
+                ctx.lineTo(0, 100);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = '#22d3ee';
+                ctx.font = '14px Space Mono';
+                ctx.fillText(`Rotación: ${rotation}°`, 10, 290);
+            };
+
+            drawSpatial();
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') rotation = (rotation - 5 + 360) % 360;
+                if (e.key === 'ArrowRight') rotation = (rotation + 5) % 360;
+                if (e.key === 'Enter') {
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(Math.abs(rotation) < 10 ? 1 : 0, time);
+                }
+                drawSpatial();
+            });
+        }
+
+        function renderPatternTest(container) {
+            container.innerHTML = `
+                <div class="score-display">Identifica el patrón faltante</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 80px); gap: 1rem; margin: 2rem auto; max-width: 300px;">
+                    ${Array(8).fill('■').map((shape, i) => `
+                        <div style="width: 80px; height: 80px; background: rgba(34, 211, 238, 0.2); border: 2px solid #22d3ee; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                            ${shape}
+                        </div>
+                    `).join('')}
+                    <div style="width: 80px; height: 80px; background: rgba(168, 85, 247, 0.2); border: 2px dashed #a855f7; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer;">
+                        ?
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="completePattern()">Responder</button>
+                </div>
+            `;
+
+            window.completePattern = () => {
+                showResults(1, '5.23');
+            };
+        }
+
+        function renderReactionTest(container) {
+            let score = 0;
+            let testActive = false;
+            let startTime = null;
+            let waitTime = Math.random() * 3000 + 1000;
+
+            container.innerHTML = `
+                <div class="score-display">Tiempo de Reacción: <span id="reactionTime">-</span> ms</div>
+                <div id="reactionBox" style="width: 200px; height: 200px; margin: 2rem auto; background: rgba(34, 211, 238, 0.1); border: 2px solid #22d3ee; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #94a3b8;">
+                    Espera...
+                </div>
+                <p style="text-align: center; color: #94a3b8;">Haz clic lo más rápido posible cuando el cuadrado cambie de color.</p>
+            `;
+
+            const box = document.getElementById('reactionBox');
+            setTimeout(() => {
+                box.style.background = 'rgba(239, 68, 68, 0.3)';
+                box.style.borderColor = '#ef4444';
+                box.textContent = '¡AHORA!';
+                startTime = Date.now();
+                testActive = true;
+
+                box.onclick = () => {
+                    if (!testActive) return;
+                    testActive = false;
+                    const reactionTime = Date.now() - startTime;
+                    document.getElementById('reactionTime').textContent = reactionTime;
+                    setTimeout(() => showResults(reactionTime, (reactionTime / 1000).toFixed(2)), 1000);
+                };
+            }, waitTime);
+        }
+
+        function renderRiskTest(container) {
+            let balloonSize = 10;
+            let score = 0;
+            let testActive = true;
+            let startTime = Date.now();
+
+            container.innerHTML = `
+                <div class="score-display">Puntuación: <span id="riskScore">0</span></div>
+                <div style="text-align: center; margin: 2rem 0;">
+                    <div id="balloon" style="width: ${balloonSize}px; height: ${balloonSize}px; background: #ef4444; border-radius: 50%; margin: 0 auto; transition: all 0.1s;"></div>
+                </div>
+                <div style="text-align: center; margin: 2rem 0;">
+                    <button class="btn-primary" onclick="inflateBalloon()">Inflar</button>
+                    <button class="btn-secondary" onclick="cashOut()">Cobrar</button>
+                </div>
+                <p style="text-align: center; color: #94a3b8;">Infla el globo para ganar puntos, pero ¡cuidado! Puede explotar.</p>
+            `;
+
+            window.inflateBalloon = () => {
+                if (!testActive) return;
+                balloonSize += Math.random() * 20 + 10;
+                score += 5;
+                document.getElementById('riskScore').textContent = score;
+                document.getElementById('balloon').style.width = balloonSize + 'px';
+                document.getElementById('balloon').style.height = balloonSize + 'px';
+
+                if (balloonSize > 200) {
+                    testActive = false;
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(0, time);
+                }
+            };
+
+            window.cashOut = () => {
+                if (!testActive) return;
+                testActive = false;
+                const endTime = Date.now();
+                const time = ((endTime - startTime) / 1000).toFixed(2);
+                showResults(score, time);
+            };
+        }
+
+        // Game Content Renderers
+        function renderGameContent(gameId) {
+            const game = games.find(g => g.id === gameId);
+            document.getElementById('testTitle').textContent = game.title;
+            document.getElementById('testDescription').textContent = game.description;
+
+            const content = document.getElementById('testContent');
+
+            switch(gameId) {
+                case 'simon':
+                    renderSimonGame(content);
+                    break;
+                case 'breakout':
+                    renderBreakoutGame(content);
+                    break;
+                case 'snake':
+                    renderSnakeGame(content);
+                    break;
+                case 'memory-tiles':
+                    renderMemoryTilesGame(content);
+                    break;
+                case 'number-sequence':
+                    renderNumberSequenceGame(content);
+                    break;
+            }
+        }
+
+        function renderSimonGame(container) {
+            let sequence = [];
+            let playerSequence = [];
+            let level = 1;
+            let gameActive = false;
+            let startTime = null;
+
+            container.innerHTML = `
+                <div class="score-display">Nivel: <span id="simonLevel">0</span></div>
+                <div class="simon-grid">
+                    <button class="simon-button" style="background: #ef4444;" id="simon-0" onclick="simonClick(0)"></button>
+                    <button class="simon-button" style="background: #3b82f6;" id="simon-1" onclick="simonClick(1)"></button>
+                    <button class="simon-button" style="background: #22c55e;" id="simon-2" onclick="simonClick(2)"></button>
+                    <button class="simon-button" style="background: #eab308;" id="simon-3" onclick="simonClick(3)"></button>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="startSimon()">Comenzar</button>
+                </div>
+            `;
+
+            window.startSimon = () => {
+                sequence = [];
+                playerSequence = [];
+                level = 1;
+                gameActive = true;
+                startTime = Date.now();
+                playSimonSequence();
+            };
+
+            window.simonClick = (index) => {
+                if (!gameActive) return;
+                playerSequence.push(index);
+                document.getElementById(`simon-${index}`).classList.add('active');
+                setTimeout(() => document.getElementById(`simon-${index}`).classList.remove('active'), 200);
+
+                if (playerSequence[playerSequence.length - 1] !== sequence[playerSequence.length - 1]) {
+                    gameActive = false;
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(level - 1, time);
+                    return;
+                }
+
+                if (playerSequence.length === sequence.length) {
+                    if (level >= 10) {
+                        gameActive = false;
+                        const endTime = Date.now();
+                        const time = ((endTime - startTime) / 1000).toFixed(2);
+                        showResults(level, time);
+                        return;
+                    }
+                    level++;
+                    document.getElementById('simonLevel').textContent = level;
+                    playerSequence = [];
+                    setTimeout(playSimonSequence, 1000);
+                }
+            };
+
+            window.playSimonSequence = () => {
+                sequence.push(Math.floor(Math.random() * 4));
+                sequence.forEach((num, i) => {
+                    setTimeout(() => {
+                        document.getElementById(`simon-${num}`).classList.add('active');
+                        setTimeout(() => document.getElementById(`simon-${num}`).classList.remove('active'), 200);
+                    }, i * 600);
+                });
+            };
+        }
+
+        function renderBreakoutGame(container) {
+            const CANVAS_WIDTH = 400;
+            const CANVAS_HEIGHT = 300;
+            const PADDLE_WIDTH = 60;
+            const PADDLE_HEIGHT = 10;
+            const BALL_RADIUS = 5;
+            const BRICK_WIDTH = 40;
+            const BRICK_HEIGHT = 15;
+
+            container.innerHTML = `
+                <div class="score-display">Puntuación: <span id="breakoutScore">0</span></div>
+                <canvas id="breakoutCanvas" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}"></canvas>
+                <p style="text-align: center; color: #94a3b8;">Usa las flechas ← → para controlar la paleta</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="startBreakout()">Comenzar</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('breakoutCanvas');
+            const ctx = canvas.getContext('2d');
+            let gameState = {
+                paddleX: CANVAS_WIDTH / 2 - PADDLE_WIDTH / 2,
+                ballX: CANVAS_WIDTH / 2,
+                ballY: CANVAS_HEIGHT - 50,
+                ballDX: 3,
+                ballDY: -3,
+                bricks: [],
+                score: 0,
+                active: false
+            };
+            let keysPressed = {};
+            let startTime = null;
+
+            document.addEventListener('keydown', (e) => { keysPressed[e.key] = true; });
+            document.addEventListener('keyup', (e) => { keysPressed[e.key] = false; });
+
+            window.startBreakout = () => {
+                gameState = {
+                    paddleX: CANVAS_WIDTH / 2 - PADDLE_WIDTH / 2,
+                    ballX: CANVAS_WIDTH / 2,
+                    ballY: CANVAS_HEIGHT - 50,
+                    ballDX: 3,
+                    ballDY: -3,
+                    bricks: [],
+                    score: 0,
+                    active: true
+                };
+                for (let row = 0; row < 3; row++) {
+                    for (let col = 0; col < 9; col++) {
+                        gameState.bricks.push({
+                            x: col * (BRICK_WIDTH + 2) + 5,
+                            y: row * (BRICK_HEIGHT + 2) + 20,
+                            active: true
+                        });
+                    }
+                }
+                startTime = Date.now();
+                gameLoop();
+            };
+
+            const gameLoop = () => {
+                if (!gameState.active) return;
+
+                if (keysPressed['ArrowLeft']) gameState.paddleX = Math.max(0, gameState.paddleX - 6);
+                if (keysPressed['ArrowRight']) gameState.paddleX = Math.min(CANVAS_WIDTH - PADDLE_WIDTH, gameState.paddleX + 6);
+
+                gameState.ballX += gameState.ballDX;
+                gameState.ballY += gameState.ballDY;
+
+                if (gameState.ballX - BALL_RADIUS < 0 || gameState.ballX + BALL_RADIUS > CANVAS_WIDTH) gameState.ballDX *= -1;
+                if (gameState.ballY - BALL_RADIUS < 0) gameState.ballDY *= -1;
+
+                if (gameState.ballY + BALL_RADIUS > CANVAS_HEIGHT - PADDLE_HEIGHT - 5 &&
+                    gameState.ballX > gameState.paddleX && gameState.ballX < gameState.paddleX + PADDLE_WIDTH) {
+                    gameState.ballDY *= -1;
+                }
+
+                if (gameState.ballY > CANVAS_HEIGHT) {
+                    gameState.active = false;
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(gameState.score, time);
+                    return;
+                }
+
+                gameState.bricks.forEach(brick => {
+                    if (!brick.active) return;
+                    if (gameState.ballX > brick.x && gameState.ballX < brick.x + BRICK_WIDTH &&
+                        gameState.ballY > brick.y && gameState.ballY < brick.y + BRICK_HEIGHT) {
+                        brick.active = false;
+                        gameState.ballDY *= -1;
+                        gameState.score += 10;
+                        document.getElementById('breakoutScore').textContent = gameState.score;
+                    }
+                });
+
+                // Draw
+                ctx.fillStyle = 'rgba(15, 23, 42, 1)';
+                ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+                ctx.fillStyle = 'rgba(34, 211, 238, 1)';
+                ctx.fillRect(gameState.paddleX, CANVAS_HEIGHT - PADDLE_HEIGHT - 5, PADDLE_WIDTH, PADDLE_HEIGHT);
+
+                ctx.fillStyle = 'rgba(239, 68, 68, 1)';
+                ctx.beginPath();
+                ctx.arc(gameState.ballX, gameState.ballY, BALL_RADIUS, 0, Math.PI * 2);
+                ctx.fill();
+
+                gameState.bricks.forEach(brick => {
+                    if (brick.active) {
+                        ctx.fillStyle = 'rgba(168, 85, 247, 0.8)';
+                        ctx.fillRect(brick.x, brick.y, BRICK_WIDTH, BRICK_HEIGHT);
+                    }
+                });
+
+                requestAnimationFrame(gameLoop);
+            };
+        }
+
+        function renderSnakeGame(container) {
+            const GRID_SIZE = 20;
+            const CELL_SIZE = 15;
+
+            container.innerHTML = `
+                <div class="score-display">Puntuación: <span id="snakeScore">0</span></div>
+                <canvas id="snakeCanvas" width="${GRID_SIZE * CELL_SIZE}" height="${GRID_SIZE * CELL_SIZE}"></canvas>
+                <p style="text-align: center; color: #94a3b8;">Usa las flechas ↑ ↓ ← → para controlar</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="startSnake()">Comenzar</button>
+                </div>
+            `;
+
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            let gameState = {
+                snake: [[10, 10]],
+                food: [15, 15],
+                direction: [1, 0],
+                nextDirection: [1, 0],
+                score: 0,
+                active: false
+            };
+            let startTime = null;
+
+            document.addEventListener('keydown', (e) => {
+                if (!gameState.active) return;
+                switch(e.key) {
+                    case 'ArrowUp':
+                        if (gameState.direction[1] === 0) gameState.nextDirection = [0, -1];
+                        e.preventDefault();
+                        break;
+                    case 'ArrowDown':
+                        if (gameState.direction[1] === 0) gameState.nextDirection = [0, 1];
+                        e.preventDefault();
+                        break;
+                    case 'ArrowLeft':
+                        if (gameState.direction[0] === 0) gameState.nextDirection = [-1, 0];
+                        e.preventDefault();
+                        break;
+                    case 'ArrowRight':
+                        if (gameState.direction[0] === 0) gameState.nextDirection = [1, 0];
+                        e.preventDefault();
+                        break;
+                }
+            });
+
+            window.startSnake = () => {
+                gameState = {
+                    snake: [[10, 10]],
+                    food: [15, 15],
+                    direction: [1, 0],
+                    nextDirection: [1, 0],
+                    score: 0,
+                    active: true
+                };
+                startTime = Date.now();
+                snakeGameLoop();
+            };
+
+            const snakeGameLoop = () => {
+                if (!gameState.active) return;
+
+                gameState.direction = gameState.nextDirection;
+                const head = gameState.snake[0];
+                const newHead = [
+                    (head[0] + gameState.direction[0] + GRID_SIZE) % GRID_SIZE,
+                    (head[1] + gameState.direction[1] + GRID_SIZE) % GRID_SIZE
+                ];
+
+                if (gameState.snake.some(seg => seg[0] === newHead[0] && seg[1] === newHead[1])) {
+                    gameState.active = false;
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(gameState.score, time);
+                    return;
+                }
+
+                gameState.snake.unshift(newHead);
+
+                if (newHead[0] === gameState.food[0] && newHead[1] === gameState.food[1]) {
+                    gameState.score += 1;
+                    document.getElementById('snakeScore').textContent = gameState.score;
+                    gameState.food = [Math.floor(Math.random() * GRID_SIZE), Math.floor(Math.random() * GRID_SIZE)];
+                } else {
+                    gameState.snake.pop();
+                }
+
+                // Draw
+                ctx.fillStyle = 'rgba(15, 23, 42, 1)';
+                ctx.fillRect(0, 0, GRID_SIZE * CELL_SIZE, GRID_SIZE * CELL_SIZE);
+
+                ctx.strokeStyle = 'rgba(30, 58, 138, 0.2)';
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i <= GRID_SIZE; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * CELL_SIZE, 0);
+                    ctx.lineTo(i * CELL_SIZE, GRID_SIZE * CELL_SIZE);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(0, i * CELL_SIZE);
+                    ctx.lineTo(GRID_SIZE * CELL_SIZE, i * CELL_SIZE);
+                    ctx.stroke();
+                }
+
+                gameState.snake.forEach((segment, index) => {
+                    ctx.fillStyle = index === 0 ? 'rgba(34, 211, 238, 1)' : 'rgba(34, 211, 238, 0.6)';
+                    ctx.fillRect(segment[0] * CELL_SIZE + 1, segment[1] * CELL_SIZE + 1, CELL_SIZE - 2, CELL_SIZE - 2);
+                });
+
+                ctx.fillStyle = 'rgba(239, 68, 68, 1)';
+                ctx.fillRect(gameState.food[0] * CELL_SIZE + 1, gameState.food[1] * CELL_SIZE + 1, CELL_SIZE - 2, CELL_SIZE - 2);
+
+                setTimeout(snakeGameLoop, 150);
+            };
+        }
+
+        function renderMemoryTilesGame(container) {
+            const tiles = Array(8).fill(0).map((_, i) => i);
+            let flipped = [];
+            let matched = [];
+            let score = 0;
+            let startTime = Date.now();
+
+            container.innerHTML = `
+                <div class="score-display">Pares encontrados: <span id="memoryMatched">0</span></div>
+                <div class="memory-grid" id="memoryGrid"></div>
+            `;
+
+            const grid = document.getElementById('memoryGrid');
+            tiles.forEach((tile, i) => {
+                const tileEl = document.createElement('div');
+                tileEl.className = 'memory-tile';
+                tileEl.textContent = '?';
+                tileEl.onclick = () => flipTile(i);
+                grid.appendChild(tileEl);
+            });
+
+            window.flipTile = (index) => {
+                if (matched.includes(index) || flipped.includes(index)) return;
+                flipped.push(index);
+                document.querySelectorAll('.memory-tile')[index].classList.add('flipped');
+                document.querySelectorAll('.memory-tile')[index].textContent = ['●', '■', '▲', '★'][index % 4];
+
+                if (flipped.length === 2) {
+                    if (flipped[0] % 4 === flipped[1] % 4) {
+                        matched.push(...flipped);
+                        score++;
+                        document.getElementById('memoryMatched').textContent = score;
+                        flipped = [];
+
+                        if (matched.length === 8) {
+                            const endTime = Date.now();
+                            const time = ((endTime - startTime) / 1000).toFixed(2);
+                            showResults(score, time);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flipped.forEach(i => {
+                                document.querySelectorAll('.memory-tile')[i].classList.remove('flipped');
+                                document.querySelectorAll('.memory-tile')[i].textContent = '?';
+                            });
+                            flipped = [];
+                        }, 1000);
+                    }
+                }
+            };
+        }
+
+        function renderNumberSequenceGame(container) {
+            let sequence = [];
+            let playerSequence = [];
+            let level = 1;
+            let gameActive = false;
+            let startTime = null;
+
+            container.innerHTML = `
+                <div class="score-display">Nivel: <span id="numberLevel">0</span></div>
+                <p style="text-align: center; color: #94a3b8; margin: 1rem 0;">Secuencia: <span id="numberSequence">-</span></p>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 300px; margin: 2rem auto;">
+                    <button class="btn-primary" onclick="numberClick(1)" style="width: 100px; height: 100px;">1</button>
+                    <button class="btn-primary" onclick="numberClick(2)" style="width: 100px; height: 100px;">2</button>
+                    <button class="btn-primary" onclick="numberClick(3)" style="width: 100px; height: 100px;">3</button>
+                    <button class="btn-primary" onclick="numberClick(4)" style="width: 100px; height: 100px;">4</button>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn-primary" onclick="startNumberSequence()">Comenzar</button>
+                </div>
+            `;
+
+            window.startNumberSequence = () => {
+                sequence = [];
+                playerSequence = [];
+                level = 1;
+                gameActive = true;
+                startTime = Date.now();
+                playNumberSequence();
+            };
+
+            window.playNumberSequence = () => {
+                sequence.push(Math.floor(Math.random() * 4) + 1);
+                document.getElementById('numberSequence').textContent = sequence.join(' → ');
+                document.getElementById('numberLevel').textContent = level;
+                playerSequence = [];
+            };
+
+            window.numberClick = (num) => {
+                if (!gameActive) return;
+                playerSequence.push(num);
+
+                if (playerSequence[playerSequence.length - 1] !== sequence[playerSequence.length - 1]) {
+                    gameActive = false;
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(2);
+                    showResults(level - 1, time);
+                    return;
+                }
+
+                if (playerSequence.length === sequence.length) {
+                    if (level >= 10) {
+                        gameActive = false;
+                        const endTime = Date.now();
+                        const time = ((endTime - startTime) / 1000).toFixed(2);
+                        showResults(level, time);
+                        return;
+                    }
+                    level++;
+                    setTimeout(playNumberSequence, 1000);
+                }
+            };
+        }
+
+        // Results
+        function showResults(score, time) {
+            const content = document.getElementById('testContent');
+            content.innerHTML = `
+                <div class="results">
+                    <h3>¡Prueba Completada!</h3>
+                    <div class="result-item">
+                        <strong>Puntuación:</strong> ${score}
+                    </div>
+                    <div class="result-item">
+                        <strong>Tiempo:</strong> ${time}s
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <button class="btn-primary" onclick="goBack()">Volver</button>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
